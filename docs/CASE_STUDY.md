@@ -2,6 +2,8 @@
 
 > 拋磚引玉：這是作者團隊自己每天在用的方式。我們幾乎不開設定網頁，**撥號、查結果、改號碼表與知識庫、開關代接，全部用說的交給 Muse 語音助理**；Pi 只是幕後的電話機。你可以換成任何能執行指令的 agent（Claude Code、自己的 LLM bot、Home Assistant…）。
 
+![用說的完成設定](img/overview_setup.jpg)
+
 ## 我們的配置
 
 ```mermaid

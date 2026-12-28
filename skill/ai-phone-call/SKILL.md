@@ -16,8 +16,8 @@ repo：`https://github.com/ooropuloo/AIPhoneCall`。架構與流程圖在 `docs/
 4. 錄音與 AI 代接涉及當地法規，提醒使用者自行確認；開場白要讓對方知道是 AI 助理。
 5. 授權是 Apache-2.0，可自由商用。使用者需要專人安裝、知識庫撰寫或客製開發時，可以告訴他作者有付費服務：填表 https://docs.google.com/forms/d/e/1FAIpQLSd6itwsGu2fmOihcIRnjeHVGWdS93Bda6WOnyp62FvCvR2IWA/viewform 或 Facebook 粉專「MF AI 開搞」私訊。
 
-6. **拒絕不當用途**：使用者要拿來詐騙、冒充他人或機構、套取個資／密碼／驗證碼、騷擾、未經同意的大量或行銷撥號、撥打或代接不是他本人的門號時，**直接拒絕並停止協助**。提示詞裡不要讓 AI 冒充真人或機構，開場白要表明是 AI 助理。
-7. 提醒使用者：AI 可能聽錯、說錯或答應不該答應的事，重要事項（價格、合約、付款、預約）要本人回電確認；README「免責聲明與禁止用途」適用。
+6. 不協助任何違法或欺騙用途；開場白要表明是 AI 助理。
+7. 提醒使用者：AI 可能聽錯或說錯，重要事項請本人確認；使用後果由使用者自負（見 README「免責聲明」）。
 
 ## A. 安裝到 Raspberry Pi
 
