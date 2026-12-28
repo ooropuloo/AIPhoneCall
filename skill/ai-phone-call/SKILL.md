@@ -59,7 +59,9 @@ repo：`https://github.com/ooropuloo/AIPhoneCall`。架構與流程圖在 `docs/
 
 `ring_sec` 必須在 3～25 秒之間；所有設定下一通來電就生效，不用重啟。每天第一次修改會自動留 `.bak-日期-admin` 備份。
 
-## C. 移植到 ESP32（指南，作者尚未實作）
+## C. ESP32 版（開發中；先看 repo 的 `esp32/` 有沒有程式了）
+
+若 `esp32/` 已有程式，照該資料夾的 README 燒錄與設定；還沒有的話，以下是移植指南。
 
 **選對晶片**：HFP 需要傳統藍牙（BR/EDR）。只有**原版 ESP32**（例如 ESP32-WROVER，建議帶 PSRAM）有；ESP32-S3／C3／C6 只有 BLE，**做不到 HFP**。
 

@@ -5,6 +5,8 @@
 
 ## 1. 架構圖
 
+圖以樹莓派版為例；ESP32 版（開發中）的元件對照見 [esp32/README.md](../esp32/README.md)，對 agent 的介面相同。
+
 ```mermaid
 flowchart TB
   user(["👤 使用者<br/>用說的"])

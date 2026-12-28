@@ -1,11 +1,20 @@
-# AIPhoneCall — 用樹莓派讓 AI 幫你打電話、接電話
+# AIPhoneCall — 讓 AI 幫你打電話、接電話
 
-把一台 **Raspberry Pi Zero 2 W** 當成 iPhone 的藍牙免持裝置（HFP），通話聲音即時接到語音 AI（Gemini Live／Grok Voice），讓 AI：
+把一台小裝置當成手機的藍牙免持裝置（HFP），通話聲音即時接到語音 AI（Gemini Live／Grok Voice），讓 AI：
 
 - **代打電話**：你說「幫我打給 XXX 問明天幾點開門」，AI 撥號、對話、掛斷，整理結果給你。
 - **漏接代接**：來電響 N 秒你沒接，AI 接起來幫你問事由、留言。可依號碼設定不同的開場白與口氣。
 - **網頁設定**：區網 `http://<pi>:8791/` 編輯號碼表、知識庫、看通話紀錄。
 - **語音助理當總管（建議）**：搭配 Muse gadget 或任何能執行指令的 agent，撥號、查結果、改號碼表與知識庫都用說的，不用自己開設定頁。
+
+## 支援平台
+
+| 平台 | 狀態 | 位置 |
+|---|---|---|
+| **Raspberry Pi**（Zero 2 W 實測） | ✅ 可用，作者每天在用 | `phonebridge/`、`install.sh`（本頁以下的安裝說明都是這一版） |
+| **ESP32**（原版 ESP32，需傳統藍牙） | 🚧 開發中 | [`esp32/`](esp32/README.md) |
+
+不同平台共用同一套設計：撥號白名單、號碼表、知識庫、AI 提示詞、agent 改設定的 API。
 
 📐 **架構圖與流程圖**：[docs/ARCHITECTURE.md](docs/ARCHITECTURE.md)　📖 **成功案例（我們怎麼用 Muse 當總管）**：[docs/CASE_STUDY.md](docs/CASE_STUDY.md)
 
@@ -22,7 +31,7 @@ flowchart LR
 
 > ⚠ **任務需求、知識庫（RAG）這一端沒有特別實作。** 目前只有一份純文字 FAQ（`inbound_faq.md`）和號碼表（`inbound_contacts.json`）直接塞進提示詞。要接資料庫、行事曆、向量檢索，請自行實作（入口在 `phonecall.py` 的 `build_inbound_instructions()` 與撥出任務的 `--task`）。
 
-## 硬體與系統
+## 硬體與系統（Raspberry Pi 版）
 
 | 項目 | 實測版本 |
 |---|---|
@@ -36,7 +45,7 @@ flowchart LR
 
 把 `skill/ai-phone-call/` 複製到 `~/.claude/skills/`，然後跟 Claude Code 說「幫我把 AIPhoneCall 裝到我的樹莓派」。skill 會帶它一步步安裝、驗證，也能幫你日常設定、說明用法，或評估移植到 ESP32。
 
-## 手動安裝
+## 手動安裝（Raspberry Pi 版）
 
 ```bash
 git clone https://github.com/ooropuloo/AIPhoneCall.git && cd AIPhoneCall
