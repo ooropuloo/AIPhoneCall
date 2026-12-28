@@ -5,12 +5,17 @@
 - **代打電話**：你說「幫我打給 XXX 問明天幾點開門」，AI 撥號、對話、掛斷，整理結果給你。
 - **漏接代接**：來電響 N 秒你沒接，AI 接起來幫你問事由、留言。可依號碼設定不同的開場白與口氣。
 - **網頁設定**：區網 `http://<pi>:8791/` 編輯號碼表、知識庫、看通話紀錄。
-- **語音助理派工（選配）**：搭配 Muse gadget，跟語音助理說一句話就能撥號。
+- **語音助理當總管（建議）**：搭配 Muse gadget 或任何能執行指令的 agent，撥號、查結果、改號碼表與知識庫都用說的，不用自己開設定頁。
 
-```
-iPhone ──藍牙 HFP（mSBC 16 kHz）──► Pi Zero 2 W ──WebSocket──► Gemini Live / Grok Voice
-   ▲         oFono＋PipeWire          phonecall.py                    （即時語音對話）
-   └── 一般電話、LINE 來電（CallKit）都會經過 HFP
+📐 **架構圖與流程圖**：[docs/ARCHITECTURE.md](docs/ARCHITECTURE.md)　📖 **成功案例（我們怎麼用 Muse 當總管）**：[docs/CASE_STUDY.md](docs/CASE_STUDY.md)
+
+```mermaid
+flowchart LR
+  user(["👤 你：用說的"]) --> agent["🤖 Muse／其他 agent"]
+  agent -- "phone.call／phone.result" --> pi["Pi Zero 2 W<br/>phonebridge"]
+  agent -- "pbadmin.sh 改設定" --> pi
+  pi <-- "藍牙 HFP mSBC" --> iphone["📱 iPhone"] <-- "電話／LINE" --> other(["☎️ 對方"])
+  pi <-- "WebSocket 即時語音" --> ai["☁️ Gemini Live／Grok Voice"]
 ```
 
 實測（2026-12）：AI 回應延遲約 0.65～0.97 秒；LINE 來電也能代接（號碼會顯示為隱藏）。
@@ -27,7 +32,11 @@ iPhone ──藍牙 HFP（mSBC 16 kHz）──► Pi Zero 2 W ──WebSocket─
 | 手機 | iPhone（Android 理論上可，未測） |
 | AI | Gemini Live API 或 xAI Grok Voice（自備 API key） |
 
-## 安裝
+## 用你的 Claude Code 安裝（最快）
+
+把 `skill/ai-phone-call/` 複製到 `~/.claude/skills/`，然後跟 Claude Code 說「幫我把 AIPhoneCall 裝到我的樹莓派」。skill 會帶它一步步安裝、驗證，也能幫你日常設定、說明用法，或評估移植到 ESP32。
+
+## 手動安裝
 
 ```bash
 git clone https://github.com/ooropuloo/AIPhoneCall.git && cd AIPhoneCall
@@ -47,7 +56,16 @@ bash install.sh                            # 加 --with-muse 會一併裝 Muse �
 4. **撥號白名單**：`~/.config/phonebridge/allow.txt`，一行一個號碼。**檔案不存在就一律拒絕撥號。**
 5. **漏接代接**：`config.json` 的 `inbound.enabled` 改 `true`，`unknown`／`hidden` 決定陌生號碼與隱藏號碼要不要接（LINE 來電屬於隱藏號碼）。每次輪詢都會重讀設定，不用重啟。
 
-## 使用
+## 讓 agent 幫你設定（建議）
+
+```bash
+~/phonebridge/tools/pbadmin.sh get                                   # 讀號碼表、知識庫、代接開關、最近來電
+echo '{"enabled":true,"ring_sec":12,"unknown":true,"hidden":false}' | ~/phonebridge/tools/pbadmin.sh set inbound -
+```
+
+Muse 用內建的 `system.run` 執行它；其他 agent 透過 ssh 執行即可。密碼由腳本從檔案讀，不會交給 AI。細節見 [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) 第 2 節與 skill 的 B 節。
+
+## 指令列使用
 
 ```bash
 cd ~/phonebridge
@@ -78,6 +96,16 @@ python3 test_pwroute.py                                 # 不撥號自測整條�
 ## Muse gadget（選配）
 
 `muse/` 是給 Muse gadget SDK 的指令定義（`phone.call`、`phone.result`）。SDK 不包含在本 repo，請依 Muse 官方說明安裝後執行 `bash install.sh --with-muse`。
+
+## 需要幫忙安裝？
+
+不想自己折騰藍牙、音訊和金鑰？**MF AI 開搞提供付費的安裝與設定服務**：
+
+- 遠端或到場安裝到你的樹莓派，配好 iPhone、AI 金鑰與代接規則
+- 依你的行業寫好知識庫與開場白，接上 Muse 或你現有的 agent
+- 客製功能：接行事曆、客戶資料（RAG）、多支電話、LINE 官方帳號流程等
+
+聯絡：Facebook 粉專「MF AI 開搞」私訊。
 
 ## 授權
 

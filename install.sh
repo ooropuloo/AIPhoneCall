@@ -16,6 +16,7 @@ log "2/6 程式 → $APP"
 mkdir -p "$APP" "$APP/calls"
 cp "$SRC"/phonebridge/*.py "$APP/"
 mkdir -p "$APP/systemd" && cp "$SRC"/systemd/* "$APP/systemd/"
+mkdir -p "$APP/tools" && cp "$SRC"/tools/pbadmin.sh "$APP/tools/" && chmod 755 "$APP/tools/pbadmin.sh"
 [ -e "$APP/inbound_contacts.json" ] || cp "$SRC/examples/inbound_contacts.example.json" "$APP/inbound_contacts.json"
 [ -e "$APP/inbound_faq.md" ] || cp "$SRC/examples/inbound_faq.example.md" "$APP/inbound_faq.md"
 
