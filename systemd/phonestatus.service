@@ -1,0 +1,12 @@
+[Unit]
+Description=AI 代打電話即時狀態（唯讀 HTTP :8790，GET /status 與 GET /）
+After=network-online.target
+
+[Service]
+ExecStart=/usr/bin/python3 %h/phonebridge/phonestatus.py --port 8790 --bind 0.0.0.0
+Restart=on-failure
+RestartSec=3
+MemoryMax=40M
+
+[Install]
+WantedBy=default.target

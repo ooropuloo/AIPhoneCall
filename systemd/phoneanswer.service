@@ -1,0 +1,12 @@
+[Unit]
+Description=來電響 N 秒沒人接就交給 AI 語音助理（config.json inbound.enabled 控制，預設關）
+After=network-online.target
+
+[Service]
+ExecStart=/usr/bin/python3 -u %h/phonebridge/phoneanswer.py
+Restart=on-failure
+RestartSec=5
+MemoryMax=60M
+
+[Install]
+WantedBy=default.target

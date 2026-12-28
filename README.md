@@ -1,0 +1,87 @@
+# AIPhoneCall — 用樹莓派讓 AI 幫你打電話、接電話
+
+把一台 **Raspberry Pi Zero 2 W** 當成 iPhone 的藍牙免持裝置（HFP），通話聲音即時接到語音 AI（Gemini Live／Grok Voice），讓 AI：
+
+- **代打電話**：你說「幫我打給 XXX 問明天幾點開門」，AI 撥號、對話、掛斷，整理結果給你。
+- **漏接代接**：來電響 N 秒你沒接，AI 接起來幫你問事由、留言。可依號碼設定不同的開場白與口氣。
+- **網頁設定**：區網 `http://<pi>:8791/` 編輯號碼表、知識庫、看通話紀錄。
+- **語音助理派工（選配）**：搭配 Muse gadget，跟語音助理說一句話就能撥號。
+
+```
+iPhone ──藍牙 HFP（mSBC 16 kHz）──► Pi Zero 2 W ──WebSocket──► Gemini Live / Grok Voice
+   ▲         oFono＋PipeWire          phonecall.py                    （即時語音對話）
+   └── 一般電話、LINE 來電（CallKit）都會經過 HFP
+```
+
+實測（2026-12）：AI 回應延遲約 0.65～0.97 秒；LINE 來電也能代接（號碼會顯示為隱藏）。
+
+> ⚠ **任務需求、知識庫（RAG）這一端沒有特別實作。** 目前只有一份純文字 FAQ（`inbound_faq.md`）和號碼表（`inbound_contacts.json`）直接塞進提示詞。要接資料庫、行事曆、向量檢索，請自行實作（入口在 `phonecall.py` 的 `build_inbound_instructions()` 與撥出任務的 `--task`）。
+
+## 硬體與系統
+
+| 項目 | 實測版本 |
+|---|---|
+| Raspberry Pi Zero 2 W | Raspberry Pi OS 11（bullseye）armhf、Python 3.9 |
+| 藍牙堆疊 | BlueZ 5.55、oFono 1.31 |
+| 音訊 | PipeWire 0.3.65＋WirePlumber（bullseye-backports），HFP 走 oFono 後端、mSBC |
+| 手機 | iPhone（Android 理論上可，未測） |
+| AI | Gemini Live API 或 xAI Grok Voice（自備 API key） |
+
+## 安裝
+
+```bash
+git clone https://github.com/ooropuloo/AIPhoneCall.git && cd AIPhoneCall
+bash audio_switch/switch_to_pipewire.sh   # 一次性：PulseAudio → PipeWire＋mSBC（先自行備份）
+bash install.sh                            # 加 --with-muse 會一併裝 Muse 指令
+```
+
+接著：
+
+1. **填金鑰**（只放在 Pi 上，權限 600）：
+   ```bash
+   ssh -t <user>@<pi> 'umask 077; read -s -p gemini-key: k; printf %s "$k" > ~/.config/phonebridge/gemini_key; echo'
+   ```
+   Grok 用 `~/.config/phonebridge/xai_key`。也可以用環境變數 `GEMINI_API_KEY`／`XAI_API_KEY`。
+2. **設定網頁密碼**：`~/.config/phonebridge/admin_password`。
+3. **iPhone 配對**：`bluetoothctl` 配對後，把 iPhone 的藍牙 MAC 填進 `~/.config/phonebridge/config.json` 的 `iphone_mac`；`default_caller` 填你的稱呼（AI 會說「我是 OOO 的 AI 助理」）。
+4. **撥號白名單**：`~/.config/phonebridge/allow.txt`，一行一個號碼。**檔案不存在就一律拒絕撥號。**
+5. **漏接代接**：`config.json` 的 `inbound.enabled` 改 `true`，`unknown`／`hidden` 決定陌生號碼與隱藏號碼要不要接（LINE 來電屬於隱藏號碼）。每次輪詢都會重讀設定，不用重啟。
+
+## 使用
+
+```bash
+cd ~/phonebridge
+python3 phonecall.py call --number 0900000000 --task "詢問明天營業時間" --caller 王先生
+python3 phonecall.py call --sim calls/<某通>/in.wav     # 不撥號，用錄音模擬
+python3 phonecall.py call --sim x.wav --inbound         # 模擬來電代接
+python3 test_pwroute.py                                 # 不撥號自測整條音訊鏈
+```
+
+每通電話的紀錄在 `~/phonebridge/calls/<id>/`（`call.json` 逐字稿、`run.log`、`in.wav`／`out.wav` 錄音）。
+
+## 踩過的坑（BlueZ 5.55＋iOS）
+
+- **iPhone 不接受 Pi 主動回連 HFP**（Connection refused）。Pi 重開機後，請在 iPhone「設定 → 藍牙」點一下 Pi。
+- **PipeWire 要先起來，iPhone 才連**，mSBC 才會在連線時協商；順序反了會掉回 CVSD 8 kHz。
+- 手機當 AG 時，SCO 節點是 `Stream/Output/Audio`／`Stream/Input/Audio`，`pactl list sources/sinks` 看不到；程式會建 null-sink 把兩條串流接過去。
+- **開機後 user service 呼叫 oFono 被 AccessDenied**：oFono 預設只允許 root 與 console 使用者。`install.sh` 會裝 `/etc/dbus-1/system.d/phonebridge-ofono.conf` 放行目前帳號。
+- `sudo -n hcitool` 用來設 SCO 路由，執行帳號需要免密碼 sudo 這一條指令。
+- **不要用 `btmgmt unpair`**：可能把整個裝置資料夾（含 HFP LinkKey）刪掉，得重新配對。
+
+## 安全與法規
+
+- AI 撥號只撥白名單，且建議每通都由人確認任務內容。
+- AI 提示詞已要求不承諾價格合約、不要求也不提供付款資料、帳號、驗證碼、密碼；實測有人套問 Gmail 密碼與 IP，AI 均拒絕。但請依你的用途自行再測。
+- **通話會錄音**。錄音與告知義務各地法規不同，請自行確認；建議開場白讓對方知道是 AI 助理。
+- 設定網頁只建議在區網使用，不要直接對外開放。
+
+## Muse gadget（選配）
+
+`muse/` 是給 Muse gadget SDK 的指令定義（`phone.call`、`phone.result`）。SDK 不包含在本 repo，請依 Muse 官方說明安裝後執行 `bash install.sh --with-muse`。
+
+## 授權
+
+[PolyForm Noncommercial 1.0.0](LICENSE.md)：**個人、學習、研究、非營利用途免費**。
+**商業使用或客製開發，請聯絡 MF AI 開搞**（Facebook 粉專「MF AI 開搞」私訊）。
+
+Required Notice: Copyright (c) 2026 MF AI 開搞

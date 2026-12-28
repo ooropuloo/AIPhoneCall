@@ -1,0 +1,24 @@
+{
+  "description": "Use this tool whenever the user asks you to make a phone call for them (幫我打電話、打給…、幫我訂位、幫我問一下店家、call …). This is the user's own phone-call tool, not Muse's built-in phone feature: it dials from the user's own iPhone (Taiwan number) through this Raspberry Pi, and an AI voice agent talks to the other person on the user's behalf and finishes the whole conversation, e.g. booking a restaurant table, asking a shop about stock, hours or prices. Before calling, repeat the number and the key details back to the user once and call when they agree. Only numbers on the user's allowlist can be called; others are refused. It returns a call_id at once while the call goes on in the background (usually 1-3 minutes); then use phone.result to get the outcome and transcript and tell the user.",
+  "exec": [
+    "@HOME@/phonebridge/muse/run.sh",
+    "muse-call"
+  ],
+  "required": {
+    "number": {
+      "type": "string",
+      "description": "Taiwan phone number to call, digits only or with dashes, e.g. 02-2345-6789 or 0912345678. Must be on the allowlist."
+    },
+    "task": {
+      "type": "string",
+      "description": "What the AI must accomplish on the call, in Traditional Chinese, with every detail it needs: date, time, party size, the name for the booking, and any acceptable alternatives (e.g. 明天晚上七點兩位，姓王；七點沒位子八點也可以). Do not include payment details."
+    }
+  },
+  "optional": {
+    "caller": {
+      "type": "string",
+      "description": "Name the AI introduces itself on behalf of, e.g. 王先生. Leave empty to use the user's default name."
+    }
+  },
+  "timeout_ms": 10000
+}

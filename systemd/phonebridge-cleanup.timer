@@ -1,0 +1,11 @@
+[Unit]
+Description=每分鐘跑一次 phonebridge cleanup
+
+[Timer]
+OnBootSec=1min
+OnUnitActiveSec=1min
+AccuracySec=5s
+Unit=phonebridge-cleanup.service
+
+[Install]
+WantedBy=timers.target

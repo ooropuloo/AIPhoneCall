@@ -1,0 +1,14 @@
+{
+  "description": "Get the progress and result of a phone call: either one made with phone.call (幫我打的那通電話結果如何、訂到了嗎), or an incoming call the AI assistant answered for the user when they did not pick up (剛剛誰打來、AI 幫我接的電話留了什麼話; direction is inbound, results hold the caller's name, callback number and message): state (dialing, talking, ended, failed), the outcome such as whether the booking was confirmed and its details, the transcript and latency. Without call_id it reports the most recent call. If the state is not final yet, wait a little and call it again, then tell the user the result in one or two sentences.",
+  "exec": [
+    "@HOME@/phonebridge/muse/run.sh",
+    "muse-result"
+  ],
+  "optional": {
+    "call_id": {
+      "type": "string",
+      "description": "The call_id returned by phone.call. Omit for the most recent call."
+    }
+  },
+  "timeout_ms": 5000
+}

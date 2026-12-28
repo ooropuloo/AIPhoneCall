@@ -1,0 +1,15 @@
+{
+  "backend": "gemini",
+  "default_caller": "王先生",
+  "iphone_mac": "AA:BB:CC:DD:EE:FF",
+  "inbound": {
+    "enabled": false,
+    "ring_sec": 12,
+    "keep_connected": true,
+    "unknown": false,
+    "hidden": false,
+    "allow": [],
+    "deny": [],
+    "max_sec": 300
+  }
+}

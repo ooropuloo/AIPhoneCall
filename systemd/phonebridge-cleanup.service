@@ -1,0 +1,7 @@
+[Unit]
+Description=phonebridge 孤兒電話清理（lock 無持有者但 oFono 還有那通就掛掉）
+
+[Service]
+Type=oneshot
+ExecStart=/usr/bin/python3 %h/phonebridge/phonecall.py cleanup
+TimeoutStartSec=30

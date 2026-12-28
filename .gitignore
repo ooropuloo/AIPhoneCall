@@ -1,0 +1,14 @@
+# 錄音與通話紀錄
+*.wav
+*.mp3
+calls/
+# 個人設定（範本在 examples/）
+phonebridge/inbound_contacts.json
+phonebridge/inbound_faq.md
+config.json
+allow.txt
+*_key
+admin_password
+# Python
+__pycache__/
+*.pyc
