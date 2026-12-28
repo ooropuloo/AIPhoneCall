@@ -109,7 +109,7 @@ python3 test_pwroute.py                                 # 不撥號自測整條�
 
 ## 授權
 
-[PolyForm Noncommercial 1.0.0](LICENSE.md)：**個人、學習、研究、非營利用途免費**。
-**商業使用或客製開發，請聯絡 MF AI 開搞**（Facebook 粉專「MF AI 開搞」私訊）。
+[Apache License 2.0](LICENSE)：個人、公司、商用都可以自由使用、修改、散布，請保留著作權與授權聲明。
+想省下安裝與調校的時間，或需要客製功能，歡迎找我們（見上一節「需要幫忙安裝？」）。
 
-Required Notice: Copyright (c) 2026 MF AI 開搞
+Copyright 2026 MF AI 開搞
