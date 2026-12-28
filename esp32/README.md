@@ -40,4 +40,4 @@
 - TLS＋WebSocket＋音訊緩衝在沒有 PSRAM 的板子上 RAM 很緊。
 - 提示詞與流程建議先在樹莓派版調好，再搬過來。
 
-需要客製硬體版本，也歡迎聯絡（見主 README「需要幫忙安裝？」）。
+需要客製硬體版本，也歡迎[填表找我們](https://docs.google.com/forms/d/e/1FAIpQLSd6itwsGu2fmOihcIRnjeHVGWdS93Bda6WOnyp62FvCvR2IWA/viewform)。
