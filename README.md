@@ -1,3 +1,5 @@
+**繁體中文** | [English](README.en.md)
+
 # AIPhoneCall — 讓 AI 幫你打電話、接電話
 
 把一台小裝置當成手機的藍牙免持裝置（HFP），通話聲音即時接到雲端語音 AI，讓 AI：
