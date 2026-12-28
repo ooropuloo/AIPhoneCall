@@ -23,9 +23,8 @@ repo：`https://github.com/ooropuloo/AIPhoneCall`。架構與流程圖在 `docs/
 1. 確認連得上：`ssh <user>@<pi> 'uname -a; bluetoothctl --version'`。
 2. 複製 repo 到 Pi：`git clone https://github.com/ooropuloo/AIPhoneCall.git`（私人 repo 請使用者提供存取方式）。
 3. 音訊切 PipeWire＋mSBC（一次性；先請使用者同意，會重啟音訊服務）：`bash audio_switch/switch_to_pipewire.sh`。
-4. 安裝：`bash install.sh`（有 Muse 加 `--with-muse`）。接著請使用者自己輸入金鑰：
+4. 安裝：`bash install.sh`（有 Muse 加 `--with-muse`）。接著**選語音 AI**（見下方 A-4），再請使用者自己輸入金鑰與設定網頁密碼：
    ```bash
-   ssh -t <user>@<pi> 'umask 077; read -s -p gemini-key: k; printf %s "$k" > ~/.config/phonebridge/gemini_key; echo; wc -c < ~/.config/phonebridge/gemini_key'
    ssh -t <user>@<pi> 'umask 077; read -s -p admin-password: k; printf %s "$k" > ~/.config/phonebridge/admin_password; echo'
    ```
 5. 請使用者在 iPhone 藍牙設定配對 Pi（**PipeWire 起來之後**才連，mSBC 才會協商）。把 iPhone 的 MAC 與使用者稱呼寫進 `~/.config/phonebridge/config.json` 的 `iphone_mac`、`default_caller`。
@@ -43,6 +42,24 @@ repo：`https://github.com/ooropuloo/AIPhoneCall`。架構與流程圖在 `docs/
 | phoneanswer 每 3 秒 `AccessDenied` | 少了 `/etc/dbus-1/system.d/phonebridge-ofono.conf`；重跑 `install.sh` 第 4 步 |
 | 聲音很糊 | 掉回 CVSD 8 kHz：重啟 PipeWire 後再讓 iPhone 重連 |
 | `pactl` 看不到通話裝置 | 正常：手機是 AG 時 SCO 是 `Stream/*/Audio` 節點，程式會自己接 |
+
+### A-4. 選語音 AI（README 刻意不寫廠商，由 agent 依使用者情況決定）
+
+先問使用者：**「你有沒有自己在用的即時語音（live voice）服務或 API key？」** 有就優先接他的。
+
+| 情況 | 做法 |
+|---|---|
+| 使用者有 Google AI Studio key | `config.json` 設 `"backend": "gemini"`；金鑰存 `~/.config/phonebridge/gemini_key`（或環境變數 `GEMINI_API_KEY`）。可選 `gemini_model`、`gemini_voice`、`gemini_language_code`、`gemini_silence_ms` |
+| 使用者有 xAI key | `"backend": "grok"`；金鑰存 `~/.config/phonebridge/xai_key`（或 `XAI_API_KEY`） |
+| 使用者自己的 live voice，協定相容 Gemini Live 或 Grok／OpenAI Realtime 類事件格式 | 選對應的 backend，用 `call --ws-url wss://…` 指向他的服務先試一通 `--sim`。⚠ 目前 `ws_url` 只能從指令列帶，`phoneanswer`／`muse-call` 不會傳；要常駐使用，在 `phonecall.py` 讓 `ws_url` 也能從 `config.json` 讀（小改，改完跑 `test_pwroute.py`＋一通 `--sim`） |
+| 使用者自己的 live voice，協定不同 | 在 `phonecall.py` 新增一個 `Bridge` 子類（參考 `GrokBridge`／`GeminiBridge`），只要實作協定相關的 `ws_url_and_headers`、`setup_messages`、`_on_event`、`_audio_msg`、`_send_tool_result`、`_request_response`、`_kick_now`、`_send_goodbye_msg`；連線、音訊、錄音、逐字稿、道別、收尾都由 `Bridge` 處理。再把新名字加進 `resolve_backend()` 與 `--backend` 選項。音訊格式：上行 16 kHz s16le mono；AI 要能呼叫 `end_call` 工具（或等效）結束通話 |
+| 都沒有 | 推薦申請一把 Google AI Studio key（有免費額度），用 gemini |
+
+金鑰一律請使用者自己輸入（把 `<檔名>` 換成 `gemini_key`／`xai_key`／自訂）：
+```bash
+ssh -t <user>@<pi> 'umask 077; read -s -p key: k; printf %s "$k" > ~/.config/phonebridge/<檔名>; echo; wc -c < ~/.config/phonebridge/<檔名>'
+```
+換 backend 後先跑一通 `python3 ~/phonebridge/phonecall.py call --sim <任一 16 kHz wav>` 確認聽得懂、會道別、會掛斷，再上真電話。
 
 ## B. 日常操作與設定（agent 代勞，使用者用說的）
 

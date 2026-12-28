@@ -1,6 +1,6 @@
 # AIPhoneCall — 讓 AI 幫你打電話、接電話
 
-把一台小裝置當成手機的藍牙免持裝置（HFP），通話聲音即時接到語音 AI（Gemini Live／Grok Voice），讓 AI：
+把一台小裝置當成手機的藍牙免持裝置（HFP），通話聲音即時接到雲端語音 AI，讓 AI：
 
 - **代打電話**：你說「幫我打給 XXX 問明天幾點開門」，AI 撥號、對話、掛斷，整理結果給你。
 - **漏接代接**：來電響 N 秒你沒接，AI 接起來幫你問事由、留言。可依號碼設定不同的開場白與口氣。
@@ -24,7 +24,7 @@ flowchart LR
   agent -- "phone.call／phone.result" --> pi["Pi Zero 2 W<br/>phonebridge"]
   agent -- "pbadmin.sh 改設定" --> pi
   pi <-- "藍牙 HFP mSBC" --> iphone["📱 iPhone"] <-- "電話／LINE" --> other(["☎️ 對方"])
-  pi <-- "WebSocket 即時語音" --> ai["☁️ Gemini Live／Grok Voice"]
+  pi <-- "WebSocket 即時語音" --> ai["☁️ 雲端語音 AI"]
 ```
 
 實測（2026-12）：AI 回應延遲約 0.65～0.97 秒；LINE 來電也能代接（號碼會顯示為隱藏）。
@@ -39,7 +39,7 @@ flowchart LR
 | 藍牙堆疊 | BlueZ 5.55、oFono 1.31 |
 | 音訊 | PipeWire 0.3.65＋WirePlumber（bullseye-backports），HFP 走 oFono 後端、mSBC |
 | 手機 | iPhone（Android 理論上可，未測） |
-| AI | Gemini Live API 或 xAI Grok Voice（自備 API key） |
+| AI | 雲端即時語音 AI（自備 API key；選哪一家、怎麼設定交給 agent，見 skill） |
 
 ## 用你的 Claude Code 安裝（最快）
 
@@ -55,11 +55,7 @@ bash install.sh                            # 加 --with-muse 會一併裝 Muse �
 
 接著：
 
-1. **填金鑰**（只放在 Pi 上，權限 600）：
-   ```bash
-   ssh -t <user>@<pi> 'umask 077; read -s -p gemini-key: k; printf %s "$k" > ~/.config/phonebridge/gemini_key; echo'
-   ```
-   Grok 用 `~/.config/phonebridge/xai_key`。也可以用環境變數 `GEMINI_API_KEY`／`XAI_API_KEY`。
+1. **選語音 AI、填金鑰**：交給你的 agent，照 [skill](skill/ai-phone-call/SKILL.md) A-4 做。金鑰由你自己輸入、只存在裝置上，不經過 AI。
 2. **設定網頁密碼**：`~/.config/phonebridge/admin_password`。
 3. **iPhone 配對**：`bluetoothctl` 配對後，把 iPhone 的藍牙 MAC 填進 `~/.config/phonebridge/config.json` 的 `iphone_mac`；`default_caller` 填你的稱呼（AI 會說「我是 OOO 的 AI 助理」）。
 4. **撥號白名單**：`~/.config/phonebridge/allow.txt`，一行一個號碼。**檔案不存在就一律拒絕撥號。**
