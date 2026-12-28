@@ -138,10 +138,9 @@ Don't want to wrestle with Bluetooth, audio and API keys? **MF AI 開搞 offers 
 - **Prompt tuning and testing**: we adjust the AI's rules for your use case and run real attack calls (fishing for info, asking for personal data, trying to override the AI's instructions) to make sure it doesn't get fooled
 - Custom features: calendar, customer data (RAG), multiple phones, LINE official account flows, and more
 
-Contact (either one):
+Contact:
 
 - 📝 Sign-up form (in Chinese): <https://docs.google.com/forms/d/e/1FAIpQLSd6itwsGu2fmOihcIRnjeHVGWdS93Bda6WOnyp62FvCvR2IWA/viewform>
-- 💬 Message the Facebook page "MF AI 開搞"
 
 ## Follow MF AI 開搞
 

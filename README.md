@@ -134,10 +134,9 @@ python3 test_pwroute.py                                 # 不撥號自測整條�
 - **提示詞調校與實測**：依你的用途調整 AI 的說話規則，並實際打電話做攻防測試（套話、要個資、要求 AI 改指令），確認它不會被騙
 - 客製功能：接行事曆、客戶資料（RAG）、多支電話、LINE 官方帳號流程等
 
-聯絡方式（擇一）：
+聯絡方式：
 
 - 📝 填表登記：<https://docs.google.com/forms/d/e/1FAIpQLSd6itwsGu2fmOihcIRnjeHVGWdS93Bda6WOnyp62FvCvR2IWA/viewform>（我們會主動聯絡你）
-- 💬 Facebook 粉專「MF AI 開搞」私訊
 
 ## 追蹤 MF AI 開搞
 
