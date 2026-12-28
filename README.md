@@ -17,8 +17,8 @@
 
 | 影片 | Facebook | YouTube |
 |---|---|---|
-| 用 AI 打電話（完整教學） | [觀看](https://www.facebook.com/reel/1481852697403808) | — |
-| AI 用我的手機打電話訂位 | [觀看](https://www.facebook.com/reel/1154149787212103) | — |
+| 用 AI 打電話（完整教學） | [觀看](https://www.facebook.com/reel/1481852697403808) | [觀看](https://youtu.be/NLdgxuJdbPs) |
+| AI 用我的手機打電話訂位 | [觀看](https://www.facebook.com/reel/1154149787212103) | [觀看](https://youtube.com/shorts/vPo3Fql3XyE) |
 | 我沒接電話，AI 幫我接了 | [觀看](https://www.facebook.com/reel/2755002134972299) | [觀看](https://youtube.com/shorts/T87evBKlBg8) |
 
 > [!CAUTION]
