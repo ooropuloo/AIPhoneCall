@@ -110,7 +110,17 @@ python3 test_pwroute.py                                 # 不撥號自測整條�
 - 依你的行業寫好知識庫與開場白，接上 Muse 或你現有的 agent
 - 客製功能：接行事曆、客戶資料（RAG）、多支電話、LINE 官方帳號流程等
 
-聯絡：Facebook 粉專「MF AI 開搞」私訊。
+聯絡方式（擇一）：
+
+- 📝 填表登記：<https://docs.google.com/forms/d/e/1FAIpQLSd6itwsGu2fmOihcIRnjeHVGWdS93Bda6WOnyp62FvCvR2IWA/viewform>（我們會主動聯絡你）
+- 💬 Facebook 粉專「MF AI 開搞」私訊
+
+## 追蹤 MF AI 開搞
+
+我們持續分享 AI 實作（AI 打電話、硬體、影片自動化…），歡迎追蹤：
+
+- Facebook：<https://www.facebook.com/61594628407625>
+- YouTube：<https://www.youtube.com/@MFAIKaigao>
 
 ## 授權
 
