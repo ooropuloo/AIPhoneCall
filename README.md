@@ -12,7 +12,7 @@
 | 平台 | 狀態 | 位置 |
 |---|---|---|
 | **Raspberry Pi**（Zero 2 W 實測） | ✅ 可用，作者每天在用 | `phonebridge/`、`install.sh`（本頁以下的安裝說明都是這一版） |
-| **ESP32**（原版 ESP32，需傳統藍牙） | 🚧 開發中 | [`esp32/`](esp32/README.md) |
+| **ESP32**（原版 ESP32，需傳統藍牙） | 🙋 徵求實作：作者手邊沒有板子，歡迎用 skill 讓 Claude Code 或 Codex 實作後提 PR | [`esp32/`](esp32/README.md) |
 
 不同平台共用同一套設計：撥號白名單、號碼表、知識庫、AI 提示詞、agent 改設定的 API。
 
@@ -43,7 +43,7 @@ flowchart LR
 
 ## 用你的 Claude Code 安裝（最快）
 
-把 `skill/ai-phone-call/` 複製到 `~/.claude/skills/`，然後跟 Claude Code 說「幫我把 AIPhoneCall 裝到我的樹莓派」。skill 會帶它一步步安裝、驗證，也能幫你日常設定、說明用法，或評估移植到 ESP32。
+把 `skill/ai-phone-call/` 複製到 `~/.claude/skills/`，然後跟 Claude Code 說「幫我把 AIPhoneCall 裝到我的樹莓派」。skill 會帶它一步步安裝、驗證，也能幫你日常設定、說明用法；手上有 ESP32 的話，也能帶它實作 ESP32 版並提 PR。
 
 ## 手動安裝（Raspberry Pi 版）
 
